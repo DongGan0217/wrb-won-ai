@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Pretendard Variable';
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+  src: url('/woori-assets/fonts/pretendardvariable.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Pretendard GOV';
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url('/woori-assets/fonts/pretendardgov_bold.otf') format('opentype');
+}
+
+:root {
+  --wds-primary: #2589F4;
+  --wds-primary-banner: #3194F7;
+  --wds-primary-hover: #2776C6;
+  --wds-primary-pressed: #1871BF;
+  --wds-primary-deep: #204B85;
+  --wds-primary-container: #E5F4FF;
+  --wds-primary-tab-tint: #DAEEFF;
+
+  --wds-ink-primary: #151C22;
+  --wds-ink-strong: #333A40;
+  --wds-ink-secondary: #495057;
+  --wds-ink-muted: #6D747B;
+  --wds-ink-caption: #8295A7;
+  --wds-icon-inactive: rgba(2, 12, 21, 0.72);
+
+  --wds-surface: #FFFFFF;
+  --wds-surface-sky: #E5F4FF;
+  --wds-surface-canvas: #F2F5F9;
+  --wds-surface-header: #EFF3F6;
+
+  --wds-border: #ECECEC;
+  --wds-border-outline: #DEE2E6;
+
+  --wds-danger: #EE444A;
+  --wds-warning: #E5483D;
+  --wds-success: #34C759;
+
+  --wds-promo-peach: #FBF1E5;
+  --wds-pastel-lavender: #F8EEFA;
+  --wds-pastel-iceblue: #E8F1FC;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-family: 'Pretendard Variable', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  color: var(--wds-ink-primary);
+  background-color: #0B111B;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Gemini-Inspired Animated Gradient Border Bar (Refined 1.75px Conic Spectrum Line) */
+@keyframes geminiBorderSpin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.gemini-ambient-shell {
+  position: relative;
+  border-radius: 9999px;
+  padding: 1.75px;
+  overflow: hidden;
+  box-shadow:
+    0 8px 24px rgba(21, 28, 34, 0.10),
+    0 2px 10px rgba(66, 133, 244, 0.14);
+}
+
+.gemini-ambient-shell::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 380px;
+  height: 380px;
+  background: conic-gradient(
+    from 0deg,
+    #4285F4 0deg,
+    #2589F4 75deg,
+    #9B72CB 150deg,
+    #D96570 215deg,
+    #A855F7 275deg,
+    #38BDF8 325deg,
+    #4285F4 360deg
+  );
+  animation: geminiBorderSpin 4.2s linear infinite;
+  z-index: 0;
+}
+
+.gemini-ambient-inner {
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.98);
+  border-radius: 9999px;
+}
+
+@keyframes nudgeTextFade {
+  0% {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  15%, 88% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+}
+
+.animate-nudge-cycle {
+  animation: nudgeTextFade 3.8s cubic-bezier(0.2, 0, 0, 1) infinite;
+}
+
+@keyframes slideUpFade {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-slide-up {
+  animation: slideUpFade 220ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+@keyframes balanceFlash {
+  0% { background-color: rgba(37, 137, 244, 0.22); }
+  100% { background-color: transparent; }
+}
+
+.animate-balance-flash {
+  animation: balanceFlash 1.4s ease-out;
+}
