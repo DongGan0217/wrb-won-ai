@@ -205,13 +205,17 @@ export function buildAiActionCards(
   const cards: AiActionCard[] = [];
 
   if (shortfall > 0) {
+    const shortfallMan = `${(shortfall / 10000).toLocaleString()}만원`;
     cards.push({
       id: 'act-shortfall',
       widgetType: 'card_shortfall',
       badge: '우리카드 결제 D-1 · 연체방어',
       badgeTone: 'danger',
-      title: `내일 카드결제 계좌 잔액이 ${(shortfall / 10000).toLocaleString()}만원 부족해요`,
+      title: `내일 카드결제 계좌 잔액이 ${shortfallMan} 부족해요`,
       subtitle: '오픈뱅킹 연결 계좌(토스뱅크 342만원)에서 수수료 없이 즉시 채워둘까요?',
+      promptPrefix: '내일 카드결제 부족분 ',
+      promptHighlight: shortfallMan,
+      promptSuffix: ' 채워두기',
       metricLabel: `부족금액 ${shortfall.toLocaleString()}원`,
       ctaLabel: '오픈뱅킹 잔액 채우기',
       priorityScore: preset === 'card_shortfall' ? 0.98 : 0.89,
@@ -220,6 +224,7 @@ export function buildAiActionCards(
   }
 
   if (unpaidCount > 0) {
+    const sumMan = (unpaidSum / 10000).toFixed(1).replace(/\.0$/, '');
     cards.push({
       id: 'act-utility',
       widgetType: 'utility_bills',
@@ -227,6 +232,9 @@ export function buildAiActionCards(
       badgeTone: 'primary',
       title: `납부해야 할 공과금이 ${unpaidCount}건 있어요`,
       subtitle: '상수도·전기요금·아파트관리비 목록을 조회하고 한 번에 납부 처리하세요.',
+      promptPrefix: '오늘 마감 공과금 ',
+      promptHighlight: `${unpaidCount}건(${sumMan}만원)`,
+      promptSuffix: ' 조회·납부',
       metricLabel: `합계 ${unpaidSum.toLocaleString()}원`,
       ctaLabel: '목록 조회 및 납부',
       priorityScore: preset === 'utility_due' ? 0.96 : 0.85,
@@ -242,6 +250,9 @@ export function buildAiActionCards(
       badgeTone: 'emerald',
       title: '모레 만기되는 예금, 우대금리 연 3.65%로 갈아타세요',
       subtitle: '자동재예치(2.80%) 대비 세후 이자를 +184,000원 더 받을 수 있습니다.',
+      promptPrefix: '모레 만기 예금 ',
+      promptHighlight: '연 3.65%',
+      promptSuffix: ' 우대 갈아타기',
       metricLabel: '원금 30,000,000원',
       ctaLabel: '우대금리 비교 · 예약',
       priorityScore: preset === 'routine' ? 0.93 : 0.78,

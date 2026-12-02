@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Smartphone } from 'lucide-react';
 import {
   ActiveWidgetType,
@@ -50,6 +50,69 @@ export function App() {
 
   const [hideBalance, setHideBalance] = useState<boolean>(false);
   const [standaloneMode, setStandaloneMode] = useState<boolean>(false);
+  const [presentationFullscreen, setPresentationFullscreen] = useState<boolean>(false);
+  const prevStandaloneBeforeFs = useRef<boolean>(false);
+
+  const enterFullscreenPresentation = useCallback(() => {
+    setPresentationFullscreen((alreadyFs) => {
+      if (!alreadyFs) {
+        prevStandaloneBeforeFs.current = standaloneMode;
+      }
+      return true;
+    });
+    setStandaloneMode(true);
+    if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    }
+  }, [standaloneMode]);
+
+  const exitFullscreenPresentation = useCallback(() => {
+    setPresentationFullscreen(false);
+    setStandaloneMode(prevStandaloneBeforeFs.current);
+    if (document.fullscreenElement && document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
+    }
+  }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const isTyping =
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLTextAreaElement ||
+        target?.isContentEditable;
+
+      if (!isTyping && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        if (e.code === 'KeyF' || e.key === 'f' || e.key === 'F' || e.key === 'ㄹ') {
+          e.preventDefault();
+          enterFullscreenPresentation();
+          return;
+        }
+      }
+
+      if (e.key === 'Escape') {
+        if (presentationFullscreen || standaloneMode) {
+          e.preventDefault();
+          exitFullscreenPresentation();
+        }
+      }
+    };
+
+    const handleFullscreenChange = () => {
+      /* When browser exits native fullscreen via ESC, restore previous mode automatically */
+      if (!document.fullscreenElement && presentationFullscreen) {
+        setPresentationFullscreen(false);
+        setStandaloneMode(prevStandaloneBeforeFs.current);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('fullscreenchange', handleFullscreenChange);
+    };
+  }, [enterFullscreenPresentation, exitFullscreenPresentation, presentationFullscreen, standaloneMode]);
 
   const [transferInitAmount, setTransferInitAmount] = useState<number>(100000);
   const [transferInitRecipientId, setTransferInitRecipientId] = useState<string>('rec-mom');
@@ -416,7 +479,7 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-[#0B111B] text-white flex flex-col items-center justify-center p-4 lg:p-6">
-      {standaloneMode && (
+      {standaloneMode && !presentationFullscreen && (
         <div className="mb-3">
           <button
             type="button"
@@ -424,9 +487,19 @@ export function App() {
             className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#1C273B] border border-white/15 text-[12px] font-bold text-[#7CC4FA] hover:bg-[#2589F4] hover:text-white transition-colors cursor-pointer"
           >
             <Smartphone className="w-3.5 h-3.5" />
-            <span>컨설팅 데모 스튜디오(듀얼 패널) 다시 열기</span>
+            <span>컨설팅 데모 스튜디오(듀얼 패널) 다시 열기 (ESC)</span>
           </button>
         </div>
+      )}
+      {presentationFullscreen && (
+        <button
+          type="button"
+          onClick={exitFullscreenPresentation}
+          title="ESC 키를 눌러 이전 모드로 복귀"
+          className="fixed top-4 right-4 z-50 px-3 py-1 rounded-full bg-white/8 hover:bg-white/18 border border-white/12 text-[11px] text-white/60 hover:text-white transition-colors cursor-pointer"
+        >
+          ESC · 이전 모드 복귀
+        </button>
       )}
 
       <div className="flex flex-col xl:flex-row items-center justify-center gap-6 max-w-[1200px] w-full">
@@ -440,7 +513,7 @@ export function App() {
               appendLog(`Switched Context Preset -> ${next}`);
             }}
             onToggleHideBalance={() => setHideBalance((prev) => !prev)}
-            onToggleStandalone={() => setStandaloneMode(true)}
+            onToggleStandalone={enterFullscreenPresentation}
             onQuickLaunchDemo={(demo) => handleSelectWidget(demo)}
             onResetAll={handleResetAll}
           />

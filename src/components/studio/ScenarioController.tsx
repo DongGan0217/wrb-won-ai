@@ -35,13 +35,13 @@ export const ScenarioController: React.FC<ScenarioControllerProps> = ({
         <div>
           <div className="inline-flex items-center gap-1.5 px-[9px] py-[3px] rounded-full bg-[#2589F4]/20 text-[#7CC4FA] text-[11px] font-bold">
             <Layers className="w-[12px] h-[12px]" />
-            <span>우리은행 WON뱅킹 AI 컨설팅 스튜디오 v2</span>
+            <span>우리은행 WON뱅킹 AI 컨설팅 스튜디오 v3</span>
           </div>
           <h1 className="mt-[8px] text-[17.5px] font-extrabold tracking-tight text-white">
-            Gemini형 앰비언트 & 인라인 에이전트
+            보더리스 미니멀 에이전트 & 앰비언트
           </h1>
           <p className="mt-[4px] text-[11.5px] text-slate-400 leading-[1.45]">
-            회색 인라인 제안 · Gemini 그라데이션 보더 · 멀티슬롯 루틴 · 출금계좌 서브시트 반영
+            A안 미니멀 리스트(12px) · Gemini 보더 · 멀티슬롯 루틴 · F/ESC 전체화면 단축키
           </p>
         </div>
 
@@ -154,7 +154,7 @@ export const ScenarioController: React.FC<ScenarioControllerProps> = ({
           className="w-full h-[39px] rounded-[12px] bg-[#2589F4] hover:bg-[#1871BF] text-white text-[12px] font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
         >
           <Smartphone className="w-[14px] h-[14px]" />
-          <span>{standaloneMode ? '컨설팅 스튜디오 뷰로 복귀' : '순수 모바일 단독 뷰 전환'}</span>
+          <span>전체화면 모바일 시연 모드 (F / ESC)</span>
         </button>
       </div>
     </aside>

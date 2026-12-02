@@ -58,6 +58,9 @@ export interface AiActionCard {
   badgeTone: 'danger' | 'primary' | 'emerald';
   title: string;
   subtitle: string;
+  promptPrefix: string;
+  promptHighlight: string;
+  promptSuffix: string;
   metricLabel: string;
   ctaLabel: string;
   priorityScore: number;
