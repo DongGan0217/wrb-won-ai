@@ -18,7 +18,7 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({ activeTab, onSelectT
   return (
     <nav
       aria-label="우리WON뱅킹 하단 탭바"
-      className="shrink-0 h-[58px] w-full bg-white border-t border-[#ECECEC] px-1 flex items-center justify-around z-[50]"
+      className="shrink-0 min-h-[58px] pb-[env(safe-area-inset-bottom)] w-full bg-white border-t border-[#ECECEC] px-1 flex items-center justify-around z-[50]"
     >
       {TABS.map((tab) => {
         const isActive = activeTab === tab.id;

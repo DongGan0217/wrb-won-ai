@@ -27,7 +27,7 @@ export const ProactiveAmbientBar: React.FC<ProactiveAmbientBarProps> = ({
 
   return (
     /* Clean Single Ambient Bar floating right above the preserved 58px 5-Tab Bottom Bar */
-    <div className="pointer-events-none absolute left-0 right-0 bottom-[66px] px-[12px] z-[30]">
+    <div className="pointer-events-none absolute left-0 right-0 bottom-[calc(66px+env(safe-area-inset-bottom))] px-[12px] z-[30]">
       <div
         role="button"
         tabIndex={0}

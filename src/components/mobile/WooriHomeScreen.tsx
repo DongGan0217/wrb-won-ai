@@ -73,7 +73,7 @@ export const WooriHomeScreen: React.FC<WooriHomeScreenProps> = ({
   };
 
   return (
-    <div className="flex-1 overflow-y-auto no-scrollbar bg-white pb-[122px]">
+    <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar bg-white pb-[122px]">
       {/* Upper Sky Hero & Account Container (#EFF3F6 -> #E5F4FF -> #E8F2FE -> #FFFFFF) */}
       <div
         style={{

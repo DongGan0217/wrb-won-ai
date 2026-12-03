@@ -478,7 +478,13 @@ export function App() {
   );
 
   return (
-    <div className="min-h-screen bg-[#0B111B] text-white flex flex-col items-center justify-center p-4 lg:p-6">
+    <div
+      className={
+        presentationFullscreen
+          ? 'h-dvh overflow-hidden bg-[#0B111B] text-white flex flex-col items-center justify-center p-0'
+          : 'min-h-screen bg-[#0B111B] text-white flex flex-col items-center justify-center p-4 lg:p-6'
+      }
+    >
       {standaloneMode && !presentationFullscreen && (
         <div className="mb-3">
           <button
@@ -502,7 +508,13 @@ export function App() {
         </button>
       )}
 
-      <div className="flex flex-col xl:flex-row items-center justify-center gap-6 max-w-[1200px] w-full">
+      <div
+        className={
+          presentationFullscreen
+            ? 'h-full w-full flex items-center justify-center'
+            : 'flex flex-col xl:flex-row items-center justify-center gap-6 max-w-[1200px] w-full'
+        }
+      >
         {!standaloneMode && (
           <ScenarioController
             preset={preset}
@@ -519,8 +531,8 @@ export function App() {
           />
         )}
 
-        {/* Center: Samsung Galaxy S26 Precision Mobile Frame (360 x 780 CSS px) */}
-        <GalaxyS26Frame>
+        {/* Center: Samsung Galaxy S26 Precision Mobile Frame (360 x 780 CSS px / Full-Height in Fullscreen) */}
+        <GalaxyS26Frame fullscreen={presentationFullscreen}>
           {/* 1. Authentic Woori WON Banking Home Screen */}
           <WooriHomeScreen
             accounts={accounts}
